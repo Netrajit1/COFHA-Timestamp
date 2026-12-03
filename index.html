@@ -13,7 +13,7 @@
 html, body {
     margin: 0;
     padding: 0;
-    width: 300px;
+    width: 340px;
     height: 61px;
     min-height: 0;
     max-height: 61px;
@@ -23,63 +23,58 @@ html, body {
 }
 
 .countdown-container {
-    width: 300px;
+    width: 340px;
     height: 61px;
-    padding: 5px 6px;
+    padding: 5px 7px;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 7px;
     overflow: hidden;
 
     background: linear-gradient(
-        115deg,
-        #09172e 0%,
-        #102849 55%,
-        #09172e 100%
+        110deg,
+        #101e37,
+        #07152b
     );
 
-    border: 1px solid rgba(91, 151, 232, 0.5);
-    border-radius: 14px;
+    border: 1px solid rgba(110, 145, 190, 0.3);
+    border-radius: 16px;
 
-    box-shadow:
-        0 3px 12px rgba(0, 0, 0, 0.25),
-        inset 0 0 12px rgba(52, 126, 225, 0.10);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
 }
 
 /* HEADING */
 
 .heading {
-    width: 91px;
-    min-width: 91px;
+    width: 108px;
+    min-width: 108px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 6px;
 
-    color: #f4f8ff;
-    font-size: 10px;
+    color: #f1f5ff;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.1px;
     white-space: nowrap;
 }
 
 .clock-icon {
-    width: 25px;
-    height: 29px;
+    width: 27px;
+    height: 31px;
     flex-shrink: 0;
-    filter: drop-shadow(0 0 4px rgba(86, 165, 255, 0.65));
 }
 
 /* COUNTDOWN */
 
 .countdown {
+    height: 46px;
     flex: 1;
     min-width: 0;
-    height: 46px;
 
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
+    gap: 5px;
 }
 
 .time-box {
@@ -88,49 +83,44 @@ html, body {
 
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-
-    color: #ffffff;
+    align-items: center;
 
     background: linear-gradient(
-        155deg,
-        #1c3961,
-        #0b1c35
+        145deg,
+        #142b4d,
+        #0b1b34
     );
 
-    border: 1px solid #428cf0;
-    border-radius: 10px;
+    color: #ffffff;
+    border: 1px solid #3674c5;
+    border-radius: 12px;
 
-    box-shadow:
-        inset 0 0 8px rgba(77, 151, 255, 0.12),
-        0 0 6px rgba(49, 128, 240, 0.18);
+    box-shadow: 0 0 5px rgba(45, 115, 205, 0.15);
 }
 
 .number {
-    font-size: 17px;
-    line-height: 20px;
-    font-weight: 800;
+    font-size: 19px;
+    line-height: 21px;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
-    color: #ffffff;
-    text-shadow: 0 0 8px rgba(110, 174, 255, 0.35);
 }
 
 .label {
-    font-size: 8px;
-    line-height: 11px;
+    font-size: 9px;
+    line-height: 12px;
     font-weight: 500;
-    color: #dceaff;
+    color: #e5edfa;
 }
 
-/* EVENT COMPLETED */
+/* COMPLETED */
 
 .finished {
     display: none;
     flex: 1;
     text-align: center;
     color: #ffffff;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
 }
 </style>
@@ -140,8 +130,6 @@ html, body {
 
 <div class="countdown-container">
 
-    <!-- CALENDAR CLOCK ICON -->
-
     <div class="heading">
 
         <svg class="clock-icon"
@@ -150,25 +138,25 @@ html, body {
              xmlns="http://www.w3.org/2000/svg">
 
             <rect x="3" y="5" width="23" height="25"
-                  rx="3" stroke="#8ec5ff" stroke-width="2.2"/>
+                  rx="3" stroke="#dceaff" stroke-width="2.2"/>
 
             <path d="M3 12H26"
-                  stroke="#8ec5ff" stroke-width="2"/>
+                  stroke="#dceaff" stroke-width="2"/>
 
             <path d="M9 2V8M20 2V8"
-                  stroke="#8ec5ff" stroke-width="2.5"
+                  stroke="#dceaff" stroke-width="2.5"
                   stroke-linecap="round"/>
 
             <path d="M8 17H11M15 17H18M8 22H11"
-                  stroke="#d7eaff" stroke-width="2"
+                  stroke="#dceaff" stroke-width="2"
                   stroke-linecap="round"/>
 
             <circle cx="23" cy="27" r="7"
-                    fill="#102849"
-                    stroke="#ffffff" stroke-width="2"/>
+                    fill="#10213d"
+                    stroke="#dceaff" stroke-width="2"/>
 
             <path d="M23 23V27L26 29"
-                  stroke="#ffffff" stroke-width="1.8"
+                  stroke="#dceaff" stroke-width="1.8"
                   stroke-linecap="round"
                   stroke-linejoin="round"/>
         </svg>
@@ -176,8 +164,6 @@ html, body {
         <span>Event Starts In</span>
 
     </div>
-
-    <!-- COUNTDOWN BOXES -->
 
     <div class="countdown" id="countdown">
 
@@ -211,9 +197,6 @@ html, body {
 
 <script>
 
-// EVENT DATE AND TIME
-// 14 December 2026, 09:00 AM IST
-
 const eventDate = new Date(
     "2026-12-14T09:00:00+05:30"
 ).getTime();
@@ -225,7 +208,6 @@ function updateCountdown() {
     if (difference <= 0) {
 
         document.getElementById("countdown").style.display = "none";
-
         document.getElementById("finished").style.display = "block";
 
         clearInterval(timer);
