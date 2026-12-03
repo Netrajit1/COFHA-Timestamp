@@ -15,6 +15,8 @@ html, body {
     padding: 0;
     width: 360px;
     height: 61px;
+    min-height: 0;
+    max-height: 61px;
     overflow: hidden;
     background: transparent;
     font-family: Arial, sans-serif;
@@ -24,24 +26,14 @@ html, body {
     width: 360px;
     height: 61px;
     padding: 5px 7px;
-
     display: flex;
     align-items: center;
     gap: 7px;
-
-    background: linear-gradient(
-        110deg,
-        rgba(12, 25, 49, 0.96),
-        rgba(7, 20, 42, 0.96)
-    );
-
-    border: 1px solid rgba(105, 137, 184, 0.35);
-    border-radius: 17px;
-
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(110deg, #101e37, #07152b);
+    border: 1px solid rgba(110, 145, 190, 0.3);
 }
-
-/* LEFT HEADING */
 
 .heading {
     width: 116px;
@@ -49,8 +41,7 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-
+    gap: 6px;
     color: #f1f5ff;
     font-size: 12px;
     font-weight: 700;
@@ -63,41 +54,27 @@ html, body {
     flex-shrink: 0;
 }
 
-/* COUNTDOWN BOXES */
-
 .countdown {
+    height: 46px;
     flex: 1;
     min-width: 0;
-    height: 46px;
-
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 5px;
 }
 
 .time-box {
-    min-width: 0;
     height: 46px;
-
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
-    background: linear-gradient(
-        145deg,
-        #142a4b,
-        #0d1d37
-    );
-
+    background: linear-gradient(145deg, #142b4d, #0b1b34);
+    color: #fff;
     border: 1px solid #3674c5;
-    border-radius: 13px;
-
-    box-shadow:
-        inset 0 0 5px rgba(74, 137, 220, 0.12),
-        0 0 4px rgba(39, 108, 200, 0.15);
-
-    color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 0 5px rgba(45, 115, 205, 0.2);
 }
 
 .number {
@@ -111,45 +88,15 @@ html, body {
     font-size: 9px;
     line-height: 12px;
     font-weight: 500;
-    color: #f1f4fa;
 }
-
-/* COMPLETED */
 
 .finished {
     display: none;
     flex: 1;
     text-align: center;
-    color: #ffffff;
+    color: white;
     font-size: 13px;
     font-weight: 700;
-}
-
-/* Smaller embedded screens */
-
-@media (max-width: 360px) {
-    .countdown-container {
-        width: 100%;
-    }
-
-    .heading {
-        width: 32%;
-        min-width: 32%;
-        font-size: 11px;
-        gap: 4px;
-    }
-
-    .countdown {
-        gap: 4px;
-    }
-
-    .number {
-        font-size: 17px;
-    }
-
-    .label {
-        font-size: 8px;
-    }
 }
 </style>
 </head>
@@ -158,13 +105,10 @@ html, body {
 
 <div class="countdown-container">
 
-    <!-- Calendar Clock Icon -->
     <div class="heading">
 
-        <svg class="clock-icon"
-             viewBox="0 0 32 36"
-             fill="none"
-             xmlns="http://www.w3.org/2000/svg">
+        <svg class="clock-icon" viewBox="0 0 32 36"
+             fill="none" xmlns="http://www.w3.org/2000/svg">
 
             <rect x="3" y="5" width="23" height="25"
                   rx="3" stroke="#dceaff" stroke-width="2.2"/>
@@ -188,14 +132,11 @@ html, body {
                   stroke="#dceaff" stroke-width="1.8"
                   stroke-linecap="round"
                   stroke-linejoin="round"/>
-
         </svg>
 
         <span>Event Starts In</span>
-
     </div>
 
-    <!-- Countdown -->
     <div class="countdown" id="countdown">
 
         <div class="time-box">
@@ -227,25 +168,17 @@ html, body {
 </div>
 
 <script>
-
-// EVENT DATE AND TIME
-// 14 December 2026, 09:00 AM (Indian Standard Time)
-
 const eventDate = new Date(
     "2026-12-14T09:00:00+05:30"
 ).getTime();
 
 function updateCountdown() {
 
-    const now = Date.now();
-    const difference = eventDate - now;
+    const difference = eventDate - Date.now();
 
     if (difference <= 0) {
-
         document.getElementById("countdown").style.display = "none";
-
         document.getElementById("finished").style.display = "block";
-
         clearInterval(timer);
         return;
     }
@@ -279,9 +212,7 @@ function updateCountdown() {
 }
 
 updateCountdown();
-
 const timer = setInterval(updateCountdown, 1000);
-
 </script>
 
 </body>
